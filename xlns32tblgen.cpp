@@ -17,7 +17,7 @@ inline xlns32 xlns32_sb_ideal(xlns32_signed z)
 
 inline xlns32 xlns32_db_ideal(xlns32_signed z)
   {
-	return ((xlns32_signed) ((log( pow(2.0, ((double) z) / xlns32_scale) - 1 )/log(2.0))*xlns32_scale+.5));
+	return ((xlns32_signed) floor((log( pow(2.0, ((double) z) / xlns32_scale) - 1 )/log(2.0))*xlns32_scale+.5));
   }
 
 int main()

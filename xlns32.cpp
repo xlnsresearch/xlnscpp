@@ -104,7 +104,7 @@ inline xlns32 xlns32_sb_ideal(xlns32_signed z)
   }
 inline xlns32 xlns32_db_ideal(xlns32_signed z)
   {
-	return ((xlns32_signed) ((log( pow(2.0, ((double) z) / xlns32_scale) - 1 )/log(2.0))*xlns32_scale+.5));
+	return ((xlns32_signed) floor((log( pow(2.0, ((double) z) / xlns32_scale) - 1 )/log(2.0))*xlns32_scale+.5));
   }
 
 #ifdef xlns32_ideal
@@ -233,7 +233,7 @@ inline xlns32 xlns32_add(xlns32 x, xlns32 y)
     #ifdef xlns32_ideal
      float pm1 = usedb ? -1.0 : 1.0;
      //adjust = log(1.0 + pm1*pow(2.0,((double)z)/xlns32_scale))/log(2.0)*xlns32_scale+.5;
-     adjust = z+((xlns32_signed)(log(pm1+pow(2.0,-((double)z)/xlns32_scale))/log(2.0)*xlns32_scale+.5));
+     adjust = z+((xlns32_signed)floor(log(pm1+pow(2.0,-((double)z)/xlns32_scale))/log(2.0)*xlns32_scale+.5));
     #else
      adjust = usedb ? z + ((xlns32_signed)xlns32_db(-z)) : 
                       z + ((xlns32_signed)xlns32_sb(-z)); 
