@@ -114,7 +114,7 @@ inline xlns16 xlns16_div(xlns16 x, xlns16 y)
   }
   inline xlns16 xlns16_db_ideal(xlns16_signed z)
   {
-	return ((xlns16_signed) ((log( pow(2.0, ((double) z) / xlns16_scale) - 1 )/log(2.0))*xlns16_scale+.5));
+	return ((xlns16_signed) floor((log( pow(2.0, ((double) z) / xlns16_scale) - 1 )/log(2.0))*xlns16_scale+.5));
   }
 #else
   #define xlns16_sb xlns16_sb_premit
@@ -124,7 +124,7 @@ inline xlns16 xlns16_div(xlns16 x, xlns16 y)
   #include <math.h>
   inline xlns16 xlns16_db_ideal(xlns16_signed z)  //only for singularity
   {
-	return ((xlns16_signed) ((log( pow(2.0, ((double) z) / xlns16_scale) - 1 )/log(2.0))*xlns16_scale+.5));
+	return ((xlns16_signed) floor((log( pow(2.0, ((double) z) / xlns16_scale) - 1 )/log(2.0))*xlns16_scale+.5));
   }
   // shift count from the signed value (was a negative shift for every z < 0)
   inline xlns16 xlns16_mitch(xlns16 z)
@@ -185,7 +185,7 @@ inline xlns16 xlns16_add(xlns16 x, xlns16 y)
        return xlns16_zero;
     #ifdef xlns16_ideal
      float pm1 = usedb ? -1.0 : 1.0;
-     adjust = z+((xlns16_signed)(log(pm1+pow(2.0,-((double)z)/xlns16_scale))/log(2.0)*xlns16_scale+.5));
+     adjust = z+((xlns16_signed)floor(log(pm1+pow(2.0,-((double)z)/xlns16_scale))/log(2.0)*xlns16_scale+.5));
      adjustez = (z < -xlns16_esszer) ? 0 : adjust; 
     #else
      #ifdef xlns16_table
